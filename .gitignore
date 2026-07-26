@@ -1,0 +1,5 @@
+heat2d
+*.o
+results/*.txt
+results/*.png
+data/input*.txt

@@ -77,6 +77,17 @@ python3 tools/plot_output.py results/output.txt
 
 Gera `results/output.png` com o mapa de calor final.
 
+## Validação
+
+Rodando a mesma entrada com 1, 2, 3, 5 e 8 processos MPI (mesmo número de
+threads OpenMP) o resultado final é bit-a-bit idêntico em todos os casos —
+confirma que a decomposição de domínio e o halo exchange estão corretos.
+
+Números de tempo de execução coletados em máquina de desenvolvimento local
+(ambiente virtualizado/compartilhado) não são representativos de
+desempenho — para números de speedup/escalabilidade, medir no cluster
+Xivoco de fato.
+
 ## Rodar no cluster Xivoco
 
 1. Copie o binário `heat2d` (ou os fontes + `make`) e o arquivo de entrada

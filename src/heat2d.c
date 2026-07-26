@@ -1,27 +1,19 @@
 /*
- * Simulacao de difusao de calor 2D (equacao do calor explicita, 5 pontos)
- * paralelizada com MPI (decomposicao de dominio por faixas de linhas,
- * halo exchange entre processos vizinhos) + OpenMP (paralelizacao do
- * stencil dentro do subdominio de cada processo).
+ * Difusao de calor 2D com MPI (decomposicao por faixas de linhas + halo
+ * exchange) e OpenMP (paralelizacao do stencil em cada processo).
  *
- * I/O: apenas o rank 0 abre o arquivo de entrada e o de saida. Os demais
- * ranks nunca tocam o disco -- recebem sua fatia da malha via
- * MPI_Scatterv e devolvem o resultado via MPI_Gatherv. Isso contorna o
- * problema de a VM MPI nao compartilhar disco entre os nos: se cada
- * processo tentasse abrir o mesmo arquivo local, so o(s) no(s) onde o
- * arquivo de fato existe conseguiria(m) le-lo.
+ * So o rank 0 mexe com arquivo: le a entrada, manda a fatia de cada
+ * processo com Scatterv e recolhe o resultado com Gatherv no final.
  *
- * Formato do arquivo de entrada:
+ * Entrada:
  *   NX NY
  *   NSTEPS
  *   ALPHA DT DX
- *   NY linhas com NX floats cada (grade inicial; linha 0 = topo)
+ *   NY linhas com NX floats (grade inicial; linha 0 = topo)
  *
- * A borda da grade (linha/coluna 0 e ultima linha/coluna) e condicao de
- * contorno de Dirichlet fixa (nao e atualizada pelo stencil).
+ * Borda da grade e condicao de contorno fixa (Dirichlet).
  *
- * Uso:
- *   mpirun -np P ./heat2d entrada.txt saida.txt [nsteps_override]
+ * Uso: mpirun -np P ./heat2d entrada.txt saida.txt [nsteps_override]
  */
 #include <mpi.h>
 #include <omp.h>
@@ -75,8 +67,6 @@ int main(int argc, char **argv) {
         }
     }
 
-    /* todo o resto do trabalho so conhece nx/ny/nsteps/alpha/dt/dx via broadcast,
-       nunca lendo o arquivo diretamente -- so o rank 0 tocou o disco ate aqui */
     MPI_Bcast(&nx, 1, MPI_INT, 0, MPI_COMM_WORLD);
     MPI_Bcast(&ny, 1, MPI_INT, 0, MPI_COMM_WORLD);
     MPI_Bcast(&nsteps, 1, MPI_INT, 0, MPI_COMM_WORLD);

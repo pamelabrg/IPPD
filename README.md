@@ -1,4 +1,4 @@
-# Trabalho 2 — IPPD: Difusão de Calor 2D com MPI + OpenMP
+# Trabalho 2 IPPD: Difusão de Calor 2D com MPI + OpenMP
 
 Simulação de difusão de calor em um domínio 2D (equação do calor pelo método
 explícito de diferenças finitas), com bordas fixas (Dirichlet) e um foco de

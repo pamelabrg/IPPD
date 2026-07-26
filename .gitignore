@@ -3,3 +3,4 @@ heat2d
 results/*.txt
 results/*.png
 data/input*.txt
+descrição.txt
